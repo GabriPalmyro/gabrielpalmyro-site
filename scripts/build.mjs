@@ -12,6 +12,7 @@ import { projectPage } from '../src/pages/project.mjs';
 import { notFound } from '../src/pages/not-found.mjs';
 import { legalPage } from '../src/pages/legal.mjs';
 import { impressumCanalPage, IMPRESSUM_CANAL_PATH } from '../src/pages/impressum-canal.mjs';
+import { privacyPostarPage, PRIVACY_POSTAR_PATH } from '../src/pages/privacy-postar.mjs';
 import { golfHaikuLegal } from '../src/content/golf-haiku-legal.mjs';
 import { PROJECTS } from '../src/content/projects.mjs';
 import { APPS } from '../src/content/apps.mjs';
@@ -78,6 +79,8 @@ for (const doc of Object.values(golfHaikuLegal(cfg))) {
 // Impressum of the Fahndungsamt YouTube channel: linked from the channel only,
 // so it stays out of the sitemap (the page itself is noindex).
 write(IMPRESSUM_CANAL_PATH, impressumCanalPage(ctx), { sitemap: false });
+// Privacy policy of the channel's upload tool, for the Google OAuth consent screen.
+write(PRIVACY_POSTAR_PATH, privacyPostarPage(ctx), { sitemap: false });
 write('/404', notFound(ctx), { sitemap: false });
 
 // Copy rule guard: no em or en dashes in any rendered page.
