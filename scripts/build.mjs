@@ -13,6 +13,8 @@ import { notFound } from '../src/pages/not-found.mjs';
 import { legalPage } from '../src/pages/legal.mjs';
 import { impressumCanalPage, IMPRESSUM_CANAL_PATH } from '../src/pages/impressum-canal.mjs';
 import { privacyPostarPage, PRIVACY_POSTAR_PATH } from '../src/pages/privacy-postar.mjs';
+import { medrunnerLegalPage } from '../src/pages/legal-medrunner.mjs';
+import { medrunnerLegal } from '../src/content/medrunner-legal.mjs';
 import { golfHaikuLegal } from '../src/content/golf-haiku-legal.mjs';
 import { PROJECTS } from '../src/content/projects.mjs';
 import { APPS } from '../src/content/apps.mjs';
@@ -76,6 +78,8 @@ for (const lang of ['en', 'pt']) {
 for (const doc of Object.values(golfHaikuLegal(cfg))) {
   for (const lang of ['en', 'pt']) write(doc.paths[lang], legalPage({ ...ctx, lang, doc }), { alternates: doc.paths });
 }
+// MedRunner privacy policy and terms (PT only, fixed URLs linked by the Play listing and the app).
+for (const doc of Object.values(medrunnerLegal)) write(doc.path, medrunnerLegalPage({ ...ctx, doc }));
 // Impressum of the Fahndungsamt YouTube channel: linked from the channel only,
 // so it stays out of the sitemap (the page itself is noindex).
 write(IMPRESSUM_CANAL_PATH, impressumCanalPage(ctx), { sitemap: false });
