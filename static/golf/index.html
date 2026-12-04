@@ -5,35 +5,55 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Golf Haiku: get the game</title>
+<meta name="theme-color" content="#3b4360">
+<link rel="icon" href="/golf/icon.png">
 <meta property="og:title" content="Golf Haiku: Offline Mini Golf">
 <meta property="og:description" content="Get the game for your phone.">
+<meta property="og:image" content="https://www.gabrielpalmyro.com/golf/icon.png">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;padding:24px;text-align:center;font:16px/1.4 system-ui,sans-serif;background:#111;color:#fff}
-h1{margin:0 0 8px;font-size:28px}
-a,p.soon{display:block;margin:0;padding:14px 28px;border-radius:12px}
-a{background:#fff;color:#111;text-decoration:none;font-weight:600}
-p.soon{opacity:.7}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#3b4360;font:600 17px/1.4 system-ui,sans-serif;color:#1f2433;text-align:center}
+main{position:relative;width:100%;max-width:440px;padding:56px 24px 40px;background:#efe9de;border-radius:28px;box-shadow:0 12px 0 #1f2433}
+.icon{display:block;margin:0 auto 20px;width:128px;height:128px;border-radius:28px;box-shadow:0 8px 0 #0c0f17}
+h1{font-size:40px;font-weight:900;letter-spacing:-.02em;text-shadow:0 4px 0 #dcd3c3}
+p{margin-top:8px;color:#56607f}
+nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:28px}
+nav a{display:block;border-radius:8px}
+nav a:focus-visible{outline:3px solid #ff5a3c;outline-offset:2px}
+nav img{display:block}
+#ios img{width:162px;height:54px}
+/* the Google badge file carries its own clear space around the art */
+#android img{width:186px;height:72px}
+.dot{position:absolute;border-radius:50%}
+.portal{top:20px;left:20px;width:40px;height:40px;background:#2c2466;border:6px solid #6c5ce7}
+.coin{right:20px;bottom:16px;width:28px;height:28px;background:#ffd27a;border:5px solid #ffb020;box-shadow:0 4px 0 #c67f00}
+.ball{left:24px;bottom:18px;width:26px;height:26px;background:#fff;box-shadow:0 4px 0 #cfc7b8}
+.flag{position:absolute;top:22px;right:48px;width:3px;height:44px;background:#1f2433}
+.flag::after{content:"";position:absolute;left:3px;top:0;border-left:24px solid #ff5a3c;border-block:9px solid transparent}
 </style>
 </head>
 <body>
+<main>
+<span class="dot portal"></span><span class="flag"></span><span class="dot ball"></span><span class="dot coin"></span>
+<img class="icon" src="/golf/icon.png" alt="" width="128" height="128">
 <h1>Golf Haiku</h1>
-<a id="android" href="https://play.google.com/store/apps/details?id=com.myroapps.golfhaiku">Get it on Google Play</a>
-<a id="ios" href="https://apps.apple.com/app/id6842645754" hidden>Download on the App Store</a>
-<p class="soon" id="soon">iPhone version coming soon</p>
+<p>Offline mini golf</p>
+<nav>
+<a id="ios" href="https://apps.apple.com/app/id6842645754"><img src="/golf/app-store.svg" alt="Download on the App Store"></a>
+<a id="android" href="https://play.google.com/store/apps/details?id=com.myroapps.golfhaiku"><img src="/golf/google-play.png" alt="Get it on Google Play"></a>
+</nav>
+</main>
 <script>
 (function () {
-  var IOS_LIVE = true;
   var $ = function (id) { return document.getElementById(id); };
   var android = $('android'), ios = $('ios');
   // ?s=tiktok tells Play Console where the install came from.
   var src = (new URLSearchParams(location.search).get('s') || '').replace(/[^\w-]/g, '').slice(0, 40);
   if (src) android.href += '&referrer=' + encodeURIComponent('utm_source=' + src + '&utm_medium=link');
-  ios.hidden = !IOS_LIVE;
-  $('soon').hidden = IOS_LIVE;
   var ua = navigator.userAgent;
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   if (/Android/.test(ua)) location.replace(android.href);
-  else if (isIOS && IOS_LIVE) location.replace(ios.href);
+  else if (isIOS) location.replace(ios.href);
 })();
 </script>
 </body>
