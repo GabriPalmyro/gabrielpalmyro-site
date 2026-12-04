@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Golf Haiku: get the game</title>
+<meta property="og:title" content="Golf Haiku: Offline Mini Golf">
+<meta property="og:description" content="Get the game for your phone.">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;padding:24px;text-align:center;font:16px/1.4 system-ui,sans-serif;background:#111;color:#fff}
+h1{margin:0 0 8px;font-size:28px}
+a,p.soon{display:block;margin:0;padding:14px 28px;border-radius:12px}
+a{background:#fff;color:#111;text-decoration:none;font-weight:600}
+p.soon{opacity:.7}
+</style>
+</head>
+<body>
+<h1>Golf Haiku</h1>
+<a id="android" href="https://play.google.com/store/apps/details?id=com.myroapps.golfhaiku">Get it on Google Play</a>
+<a id="ios" href="https://apps.apple.com/app/id6842645754" hidden>Download on the App Store</a>
+<p class="soon" id="soon">iPhone version coming soon</p>
+<script>
+(function () {
+  var IOS_LIVE = true;
+  var $ = function (id) { return document.getElementById(id); };
+  var android = $('android'), ios = $('ios');
+  // ?s=tiktok tells Play Console where the install came from.
+  var src = (new URLSearchParams(location.search).get('s') || '').replace(/[^\w-]/g, '').slice(0, 40);
+  if (src) android.href += '&referrer=' + encodeURIComponent('utm_source=' + src + '&utm_medium=link');
+  ios.hidden = !IOS_LIVE;
+  $('soon').hidden = IOS_LIVE;
+  var ua = navigator.userAgent;
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (/Android/.test(ua)) location.replace(android.href);
+  else if (isIOS && IOS_LIVE) location.replace(ios.href);
+})();
+</script>
+</body>
+</html>
