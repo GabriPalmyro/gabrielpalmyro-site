@@ -76,7 +76,7 @@ if (motionMode) {
 }
 
 const allShots = [
-  ['/', 'en'], ['/pt', 'pt'], ['/projects/treino-facil', 'en-project'], ['/pt/projects/toaquirs', 'pt-project'],
+  ['/', 'en'], ['/pt', 'pt'], ['/projects/treino-facil', 'en-project'], ['/pt/projects/toaquirs', 'pt-project'], ['/myro-apps', 'myro-en'], ['/pt/myro-apps', 'myro-pt'],
 ];
 const shots = process.env.PAGES ? allShots.filter(([, n]) => process.env.PAGES.split(',').includes(n)) : allShots;
 // SIZES=1280x800,320x700 overrides the default widths (mobile below 768).
