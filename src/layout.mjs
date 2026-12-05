@@ -108,6 +108,7 @@ export function footer({ cfg, lang, paths, onHome = false }) {
     ...['apps', 'projects', 'experience', 'company'].map((k) => `<li><a href="${h('#' + k)}">${t.nav[k]}</a></li>`),
     `<li><a href="${cfg.github}" rel="me noopener">GitHub</a></li>`,
     `<li><a href="${cfg.linkedin}" rel="me noopener">LinkedIn</a></li>`,
+    `<li><a href="${lang === 'en' ? '/myro-apps' : '/pt/myro-apps'}" translate="no">Myro Apps</a></li>`,
   ].join('');
   return `<footer class="foot"><div class="wrap">
 <div class="foot-top">
