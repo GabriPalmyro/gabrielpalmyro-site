@@ -4,7 +4,7 @@
 // (the build fails on them). When anything below changes, update EFFECTIVE.
 // Fixed URLs: the Play listing and the app link to them.
 
-export const EFFECTIVE = { iso: '2026-12-10', pt: '10 de dezembro de 2026' };
+export const EFFECTIVE = { iso: '2026-12-18', pt: '18 de dezembro de 2026' };
 export const PRIVACY_PATH = '/medrunner/privacidade';
 export const TERMS_PATH = '/medrunner/termos';
 
@@ -113,7 +113,7 @@ export const medrunnerLegal = {
   {
    "id": "apoio-de-estudo-nao-orientacao-medica",
    "h": "Apoio de estudo, não orientação médica",
-   "html": "\n<p>O MedRunner é uma ferramenta de estudo. Não é dispositivo médico e não dá orientação médica. Nada no app serve para diagnosticar, tratar ou prevenir condição de saúde, nem substitui aula, livro, protocolo ou profissional. As questões e explicações são feitas por nós para estudo e podem ter erros ou ficar desatualizadas: confira nas fontes oficiais e nas diretrizes vigentes antes de aplicar qualquer coisa na prática. O MedRunner não tem vínculo com o Inep nem com as bancas das provas citadas, e não garante resultado em prova.</p>"
+   "html": "\n<p>O MedRunner é uma ferramenta de estudo. Não é dispositivo médico e não dá orientação médica. Nada no app serve para diagnosticar, tratar ou prevenir condição de saúde, nem substitui aula, livro, protocolo ou profissional. As questões e explicações têm texto nosso. Parte foi adaptada de provas públicas brasileiras, como o Revalida, o Enamed e o Enade, e parte foi escrita a partir de livros de acesso aberto, diretrizes e artigos publicados. O conteúdo não passou por revisão médica e pode ter erros ou ficar desatualizado: confira nas fontes oficiais e nas diretrizes vigentes antes de aplicar qualquer coisa na prática. O MedRunner não tem vínculo com o Inep nem com as bancas das provas citadas, e não garante resultado em prova.</p>"
   },
   {
    "id": "sua-licenca",
@@ -123,7 +123,7 @@ export const medrunnerLegal = {
   {
    "id": "assinatura",
    "h": "Assinatura",
-   "html": "\n<ul>\n<li>O MedRunner é gratuito para baixar. Recursos extras, como corrida de erros sem limite, modo prova e raio-x por tópico, ficam numa assinatura paga, o MedRunner Premium.</li>\n<li>O preço, o período (mensal ou anual), a renovação automática e, quando houver, o teste grátis aparecem na tela da assinatura e na página do app no Google Play ou na App Store antes de você confirmar. Valem os valores que a loja mostra, com os impostos que ela aplicar.</li>\n<li>A assinatura renova sozinha no fim de cada período, até você cancelar. Se houver teste grátis, a cobrança começa quando ele acaba, a menos que você cancele antes.</li>\n<li><strong>Como cancelar:</strong> no Google Play, em Pagamentos e assinaturas, Assinaturas, MedRunner, Cancelar assinatura. No iPhone, em Ajustes, toque no seu nome, depois em Assinaturas, MedRunner, Cancelar assinatura. Desinstalar o app não cancela a assinatura. Cancelar vale a partir do fim do período já pago.</li>\n<li><strong>Reembolso:</strong> o pagamento é processado pelo Google Play ou pela App Store, então o pedido de reembolso é feito à loja e segue a <a href=\"https://support.google.com/googleplay/answer/2479637?hl=pt-BR\" rel=\"noopener\">política de reembolso do Google Play</a> ou, no iPhone, a <a href=\"https://reportaproblem.apple.com\" rel=\"noopener\">página de reembolso da Apple</a>. Se a loja não resolver, escreva para nós e vamos ver o que podemos fazer.</li>\n<li>Para recuperar uma assinatura em outro aparelho, use \"Restaurar compra\" no app, com a mesma conta do Google Play ou, no iPhone, o mesmo Apple ID.</li>\n<li>Nada nestes termos limita os direitos que você tem pelo Código de Defesa do Consumidor, como o direito de arrependimento nos casos em que a lei o garante.</li>\n</ul>"
+   "html": "\n<ul>\n<li>O MedRunner é gratuito para baixar. Todas as matérias, as corridas das trilhas e as explicações são grátis, com anúncios entre as corridas. O MedRunner Premium é uma assinatura paga que tira os anúncios, libera a corrida de erros sem limite e mostra em que tópicos você mais erra.</li>\n<li>O preço, o período (mensal ou anual), a renovação automática e, quando houver, o teste grátis aparecem na tela da assinatura e na página do app no Google Play ou na App Store antes de você confirmar. Valem os valores que a loja mostra, com os impostos que ela aplicar.</li>\n<li>A assinatura renova sozinha no fim de cada período, até você cancelar. Se houver teste grátis, a cobrança começa quando ele acaba, a menos que você cancele antes.</li>\n<li><strong>Como cancelar:</strong> no Google Play, em Pagamentos e assinaturas, Assinaturas, MedRunner, Cancelar assinatura. No iPhone, em Ajustes, toque no seu nome, depois em Assinaturas, MedRunner, Cancelar assinatura. Desinstalar o app não cancela a assinatura. Cancelar vale a partir do fim do período já pago.</li>\n<li><strong>Reembolso:</strong> o pagamento é processado pelo Google Play ou pela App Store, então o pedido de reembolso é feito à loja e segue a <a href=\"https://support.google.com/googleplay/answer/2479637?hl=pt-BR\" rel=\"noopener\">política de reembolso do Google Play</a> ou, no iPhone, a <a href=\"https://reportaproblem.apple.com\" rel=\"noopener\">página de reembolso da Apple</a>. Se a loja não resolver, escreva para nós e vamos ver o que podemos fazer.</li>\n<li>Para recuperar uma assinatura em outro aparelho, use \"Restaurar compra\" no app, com a mesma conta do Google Play ou, no iPhone, o mesmo Apple ID.</li>\n<li>Nada nestes termos limita os direitos que você tem pelo Código de Defesa do Consumidor, como o direito de arrependimento nos casos em que a lei o garante.</li>\n</ul>"
   },
   {
    "id": "moedas-e-itens-do-jogo",
@@ -138,7 +138,7 @@ export const medrunnerLegal = {
   {
    "id": "nosso-conteudo",
    "h": "Nosso conteúdo",
-   "html": "\n<p>O software, as questões, as explicações, os gráficos, os sons, o nome e o logo do MedRunner que criamos são nossos e protegidos pelas leis de propriedade intelectual. Estes termos não dão a você nenhum direito sobre eles além da licença acima. Se você nos mandar ideias ou sugestões, podemos usá-las livremente, sem nenhuma obrigação com você.</p>"
+   "html": "\n<p>O software, as questões, as explicações, os gráficos, os sons, o nome e o logo do MedRunner que criamos são nossos e protegidos pelas leis de propriedade intelectual. As obras de terceiros usadas no app, como livros abertos sob a licença CC BY 4.0, continuam sob a licença de cada uma, com os créditos no app, em Ajustes, Fontes das questões. Estes termos não dão a você nenhum direito sobre eles além da licença acima. Se você nos mandar ideias ou sugestões, podemos usá-las livremente, sem nenhuma obrigação com você.</p>"
   },
   {
    "id": "privacidade",
