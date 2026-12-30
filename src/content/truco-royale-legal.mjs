@@ -51,7 +51,7 @@ export function trucoRoyaleLegal(cfg, live = LIVE) {
       desc: 'O que o jogo Truco Royale guarda, para quê, quem vê, por quanto tempo fica e como apagar a conta.',
       h1: 'Política de privacidade',
       lead: 'O que o Truco Royale guarda sobre você, para quê, quem vê e como apagar.',
-      related: `Precisa de ajuda ou quer apagar a conta? Veja a <a href="${SUPPORT.pt}">página de suporte</a>.`,
+      related: `Quer apagar a conta? <a href="${SUPPORT.pt}#apagar-conta">Veja como</a>. Precisa de ajuda? Veja a <a href="${SUPPORT.pt}">página de suporte</a>.`,
       sections: [
         { id: 'quem-somos', h: 'Quem somos', html: `
 <p>O Truco Royale é um jogo de truco com cartas de poder para iPhone, iPad e Android. Quem faz o jogo e responde pelos seus dados é a ${co.legalName}, CNPJ ${co.cnpj}, de ${co.city}, Brasil.</p>
@@ -62,7 +62,7 @@ export function trucoRoyaleLegal(cfg, live = LIVE) {
 <li>Dá para jogar sem dar e-mail, telefone ou senha.</li>
 <li>Entrar com a Apple ou com o Google é opcional. Serve para sua conta voltar em outro celular.</li>
 <li>Sua foto do Google só aparece se você escolher. Quem joga com você vê, até quem você não conhece.</li>
-<li>Não vendemos seus dados e não usamos ferramenta que acompanha o que você faz no jogo.</li>
+<li>Não vendemos seus dados e não usamos ferramenta de outra empresa para acompanhar o que você faz no jogo.</li>
 ${when(!live.ads && !live.shop, '<li>Hoje o jogo não tem anúncios nem compras.</li>\n')}<li>Você apaga a conta dentro do jogo, em Ajustes.</li>
 </ul>` },
 
@@ -78,14 +78,14 @@ ${when(!live.ads && !live.shop, '<li>Hoje o jogo não tem anúncios nem compras.
 <li>o nome que você escreve, ou um sorteado se você não escrever, e o retrato que você escolhe;</li>
 <li>a data em que a conta foi criada e a última vez que o jogo se conectou;</li>
 <li>seu progresso: pontos, nível, partidas, vitórias, sequência, cartas, prêmios, baralho, visual e dicas já vistas;</li>
-<li>para cada celular ligado à conta, um código sorteado, a data do último uso e uma versão embaralhada da chave guardada nele. Ela prova que a conta é sua, e não dá para voltar dela para a chave.</li>
+<li>para cada celular ligado à conta, um código sorteado, a data do último uso e uma versão embaralhada da chave guardada nele. Ela serve para reconhecer seu celular. Quem vê essa versão não descobre a chave.</li>
 </ul>
 <p>Outras pessoas veem o nome que você escreve. Por isso, não use nome completo, telefone nem endereço.</p>
 <p>Usamos esses dados para fazer o jogo funcionar pela internet e guardar seu progresso.</p>` },
 
         { id: 'login', h: 'Entrar com a Apple ou com o Google', html: `
 <p>É opcional. Serve para trazer sua conta de volta quando você troca de celular. Com o Google, também dá para mostrar sua foto. No iPhone e no iPad dá para usar a Apple ou o Google. No Android, o Google.</p>
-<p>No servidor guardamos só qual dos dois você usou, o número que identifica você lá e a data. Da Apple pedimos também seu nome. O Google pode mandar junto seu nome e seu e-mail. O servidor não lê nem guarda nenhum dos dois. O nome aparece só no seu celular, na hora de escolher o retrato.</p>
+<p>No servidor guardamos só qual dos dois você usou, o número que identifica você lá e a data. Da Apple pedimos também seu nome. O Google pode mandar junto seu nome e seu e-mail. O servidor não lê nem guarda nenhum dos dois. O nome aparece só no seu celular, na hora de escolher o retrato. O Google também pode mandar o endereço da sua foto, e só usamos se você escolher mostrar.</p>
 <p>Nunca vemos sua senha da Apple ou do Google, e não pedimos acesso a e-mails, contatos ou arquivos.</p>
 <p>${limited.pt}</p>` },
 
@@ -102,7 +102,7 @@ ${when(!live.ads && !live.shop, '<li>Hoje o jogo não tem anúncios nem compras.
 
         { id: 'seguranca-no-jogo', h: 'Bloqueios e denúncias', html: `
 <p>Você pode bloquear quem jogou com você e denunciar foto, nome, trapaça ou mau comportamento. Guardamos quem denunciou, quem foi denunciado, o motivo e a data. Quem é denunciado não fica sabendo quem denunciou.</p>
-<p>Se várias pessoas denunciarem uma foto, ela sai e aquela conta do Google fica 180 dias sem poder mostrar foto. Para isso valer, desde a primeira denúncia guardamos, por até 180 dias, um código feito a partir do número da conta do Google. Ele fica mesmo que a conta do jogo seja apagada antes.</p>
+<p>Se várias pessoas denunciarem uma foto, ela sai e aquela conta do Google fica 180 dias sem poder mostrar foto. Para isso valer, desde a primeira denúncia até 180 dias depois da última, guardamos um código feito a partir do número da conta do Google. Ele fica mesmo que a conta do jogo seja apagada antes.</p>
 <p>Se várias pessoas denunciarem um nome, ele é trocado por um sorteado e a conta fica 180 dias sem poder escrever outro.</p>` },
 
         { id: 'quem-ve', h: 'O que os outros jogadores veem', html: `
@@ -134,11 +134,11 @@ ${when(!live.ads && !live.shop, '<li>Hoje o jogo não tem anúncios nem compras.
 <li><strong>Foto do Google:</strong> enquanto estiver em uso.</li>
 <li><strong>Partidas e jogadas:</strong> cerca de 30 dias depois que a mesa fecha.</li>
 <li><strong>Convite de amizade sem resposta e registro de quem você só encontrou na fila:</strong> 30 dias.</li>
-<li><strong>Bloqueios:</strong> até você desfazer ou uma das contas ser apagada. Quando você pede para não cair mais com alguém na fila, vale até uma das contas ser apagada.</li>
+<li><strong>Bloqueios:</strong> até você desfazer ou uma das contas ser apagada. O bloqueio ou a denúncia que você faz numa partida da fila não dá para desfazer: vocês não caem mais juntos até uma das contas ser apagada.</li>
 <li><strong>Denúncias:</strong> até 180 dias.</li>
 <li><strong>Cópias de segurança:</strong> 7 dias.</li>
 </ul>
-<p>Se você entrou com a Apple ou o Google e escolheu ficar com a conta de outro celular, a conta que ficou para trás continua no servidor. Escreva para nós se quiser apagar essa também.</p>` },
+<p>Se, ao entrar com a Apple ou o Google, o jogo perguntou com qual conta você queria ficar, a outra continua no servidor. Escreva para nós se quiser apagar essa também.</p>` },
 
         { id: 'apagar', h: 'Como apagar sua conta', html: `
 <p>No jogo, abra Ajustes, toque em "Apagar a conta" e confirme em "Apagar". Precisa de internet. Se você não tem mais o jogo, escreva para ${mail('Apagar minha conta do Truco Royale')}. O passo a passo está na <a href="${SUPPORT.pt}#apagar-conta">página de suporte</a>.</p>
@@ -147,7 +147,8 @@ ${when(!live.ads && !live.shop, '<li>Hoje o jogo não tem anúncios nem compras.
 <li>o número da conta apagada, sem nome, por 90 dias;</li>
 <li>as partidas com outras pessoas, sem seu nome, por cerca de 30 dias;</li>
 <li>as cópias de segurança, por 7 dias;</li>
-<li>o código da conta do Google que teve foto denunciada, por até 180 dias, e as denúncias que você fez, sem ligação com você.</li>
+<li>o código da conta do Google que teve foto denunciada, até 180 dias depois da última denúncia;</li>
+<li>as denúncias que você fez, sem ligação com você, por até 180 dias.</li>
 </ul>
 <p>As cartas e os pontos que estão no celular continuam nele até você tirar o jogo. Se você jogar pela internet de novo, o jogo cria outra conta com eles.</p>` },
 
@@ -182,7 +183,7 @@ ${when(!live.ads && !live.shop, '<li>Hoje o jogo não tem anúncios nem compras.
       desc: 'What the game Truco Royale keeps, why, who sees it, for how long, and how to delete your account.',
       h1: 'Privacy policy',
       lead: 'What Truco Royale keeps about you, why, who sees it and how to delete it.',
-      related: `Need help, or want to delete your account? See the <a href="${SUPPORT.en}">support page</a>.`,
+      related: `Want to delete your account? <a href="${SUPPORT.en}#delete-account">See how</a>. Need help? See the <a href="${SUPPORT.en}">support page</a>.`,
       sections: [
         { id: 'who-we-are', h: 'Who we are', html: `
 <p>Truco Royale is a truco card game with power cards for iPhone, iPad and Android. The game is made by ${co.legalName}, a company registered in Brazil (CNPJ ${co.cnpj}), based in ${co.city}. The company is the controller of your data.</p>
@@ -193,7 +194,7 @@ ${when(!live.ads && !live.shop, '<li>Hoje o jogo não tem anúncios nem compras.
 <li>You can play without giving an email, a phone number or a password.</li>
 <li>Signing in with Apple or Google is optional. It brings your account back on another phone.</li>
 <li>Your Google photo shows only if you choose it. Everyone who plays with you sees it, strangers included.</li>
-<li>We do not sell your data, and we do not use tools that track what you do in the game.</li>
+<li>We do not sell your data, and we do not use other companies' tools to track what you do in the game.</li>
 ${when(!live.ads && !live.shop, '<li>Today the game has no ads and no purchases.</li>\n')}<li>You can delete your account inside the game, in Settings.</li>
 </ul>` },
 
@@ -209,14 +210,14 @@ ${when(!live.ads && !live.shop, '<li>Today the game has no ads and no purchases.
 <li>the name you type, or a random one if you do not type any, and the portrait you choose;</li>
 <li>the date the account was created and the last time the game connected;</li>
 <li>your progress: points, level, matches, wins, streak, cards, prizes, deck, look and tips already seen;</li>
-<li>for each phone linked to the account, a random code, the date it was last used and a scrambled version of the key stored on it. That version proves the account is yours, and it cannot be turned back into the key.</li>
+<li>for each phone linked to the account, a random code, the date it was last used and a scrambled version of the key stored on it. It lets us recognize your phone. Nobody can work out the key from it.</li>
 </ul>
 <p>Other people see the name you type. Do not use your full name, phone number or address.</p>
 <p>We use this data to run the online game and to keep your progress.</p>` },
 
         { id: 'sign-in', h: 'Signing in with Apple or Google', html: `
 <p>This is optional. It brings your account back when you change phones. With Google, you can also show your photo. On iPhone and iPad you can use Apple or Google. On Android, Google.</p>
-<p>The server keeps only which of the two you used, the number that identifies you there and the date. We also ask Apple for your name. Google may send your name and email along. The server does not read or keep either one. The name shows only on your phone, when you choose a portrait.</p>
+<p>The server keeps only which of the two you used, the number that identifies you there and the date. We also ask Apple for your name. Google may send your name and email along. The server does not read or keep either one. The name shows only on your phone, when you choose a portrait. Google may also send the address of your photo, and we use it only if you choose to show the photo.</p>
 <p>We never see your Apple or Google password, and we do not ask for access to your emails, contacts or files.</p>
 <p>${limited.en}</p>` },
 
@@ -233,7 +234,7 @@ ${when(!live.ads && !live.shop, '<li>Today the game has no ads and no purchases.
 
         { id: 'reports', h: 'Blocks and reports', html: `
 <p>You can block people you played with and report a photo, a name, cheating or bad behavior. We keep who reported, who was reported, the reason and the date. The person reported is not told who did it.</p>
-<p>If several people report a photo, it is taken down and that Google account cannot show a photo for 180 days. To make this work, from the first report on we keep a code made from the Google account number, for up to 180 days. It stays even if the game account is deleted sooner.</p>
+<p>If several people report a photo, it is taken down and that Google account cannot show a photo for 180 days. To make this work, from the first report until 180 days after the last one we keep a code made from the Google account number. It stays even if the game account is deleted sooner.</p>
 <p>If several people report a name, it is replaced with a random one and the account cannot write another for 180 days.</p>` },
 
         { id: 'who-sees', h: 'What other players see', html: `
@@ -265,11 +266,11 @@ ${when(!live.ads && !live.shop, '<li>Today the game has no ads and no purchases.
 <li><strong>Google photo:</strong> while it is in use.</li>
 <li><strong>Matches and moves:</strong> about 30 days after the table closes.</li>
 <li><strong>Unanswered friend invites, and the record of people you only met in the queue:</strong> 30 days.</li>
-<li><strong>Blocks:</strong> until you undo them or one of the accounts is deleted. When you ask not to meet someone in the queue again, it lasts until one of the accounts is deleted.</li>
+<li><strong>Blocks:</strong> until you undo them or one of the accounts is deleted. A block or report you make in a match from the queue cannot be undone: you two will not be matched again until one of the accounts is deleted.</li>
 <li><strong>Reports:</strong> up to 180 days.</li>
 <li><strong>Backups:</strong> 7 days.</li>
 </ul>
-<p>If you signed in with Apple or Google and chose to keep the account from another phone, the account left behind stays on the server. Write to us if you want that one deleted too.</p>` },
+<p>If, when you signed in with Apple or Google, the game asked which account you wanted to keep, the other one stays on the server. Write to us if you want that one deleted too.</p>` },
 
         { id: 'delete', h: 'How to delete your account', html: `
 <p>In the game, open Settings, tap "Delete account" and confirm with "Delete". You need to be online. If you no longer have the game, write to ${mail('Delete my Truco Royale account')}. The steps are on the <a href="${SUPPORT.en}#delete-account">support page</a>.</p>
@@ -278,7 +279,8 @@ ${when(!live.ads && !live.shop, '<li>Today the game has no ads and no purchases.
 <li>the number of the deleted account, with no name, for 90 days;</li>
 <li>matches with other people, without your name, for about 30 days;</li>
 <li>backups, for 7 days;</li>
-<li>the code of a Google account whose photo was reported, for up to 180 days, and reports you made, no longer linked to you.</li>
+<li>the code of a Google account whose photo was reported, until 180 days after the last report;</li>
+<li>reports you made, no longer linked to you, for up to 180 days.</li>
 </ul>
 <p>The cards and points on your phone stay there until you remove the game. If you play online again, the game creates a new account with them.</p>` },
 
@@ -318,7 +320,7 @@ ${when(!live.ads && !live.shop, '<li>Today the game has no ads and no purchases.
       desc: 'Ajuda do jogo Truco Royale: contato, trocar de celular, nome e foto, denúncias e como apagar a conta.',
       h1: 'Suporte do Truco Royale',
       lead: 'Truco paulista com cartas de poder. Aqui você fala com a gente, tira dúvidas e apaga sua conta.',
-      related: `Veja também a <a href="${PRIVACY.pt}">política de privacidade</a>.`,
+      related: `Quer apagar a conta? <a href="#apagar-conta">Veja como</a>. Veja também a <a href="${PRIVACY.pt}">política de privacidade</a>.`,
       sections: [
         { id: 'o-jogo', h: 'O jogo', html: `
 <p>O Truco Royale é um jogo de cartas para iPhone, iPad e Android. Você monta um baralho com 6 poderes, joga truco contra o robô, contra outras pessoas pela internet ou com um amigo por código, e sobe de boteco em boteco.</p>
@@ -337,11 +339,11 @@ ${when(!live.ads && !live.shop, '<li>Today the game has no ads and no purchases.
 <h3>Vou trocar de celular. Como levo minha conta?</h3>
 <p>No celular antigo, abra Ajustes, ache "Guarde sua tampinha" e continue com a Apple ou com o Google. No novo, faça igual com a mesma conta. Se o jogo perguntar com qual quer ficar, escolha a que veio da Apple ou do Google. Se um dos dois celulares for Android, use o Google.</p>
 <h3>Perdi o celular e não tinha entrado com a Apple nem com o Google.</h3>
-<p>Nesse caso não dá para trazer a conta de volta. Ela não tem e-mail nem senha, então não temos como saber que é sua.</p>
+<p>Nesse caso não dá para trazer a conta de volta. Só a Apple ou o Google levam a conta para outro celular. Para apagar essa conta, veja abaixo.</p>
 <h3>Como troco meu nome ou minha foto?</h3>
 <p>Toque no seu retrato na tela inicial. Ali ficam "Trocar nome" e "Trocar retrato". Para tirar a foto do Google, escolha um retrato.</p>
 <h3>Vi um nome ou uma foto ofensiva.</h3>
-<p>Em partida da fila, toque na pausa e em "Bloquear ou denunciar", ou na bandeira que aparece no fim. Se é um amigo, abra Amigos, toque nele e em "Opções". Se for grave, escreva também para o e-mail acima.</p>
+<p>Em partida da fila, toque na pausa e em "Bloquear ou denunciar", ou na bandeira que aparece no fim. Se é um amigo, abra Amigos, toque nele e em "Opções". Se só jogou com você, toque nele em "Jogaram com você", na mesma tela. Se for grave, escreva também para o e-mail acima.</p>
 <h3>Minha foto ou meu nome saiu.</h3>
 <p>Isso acontece quando várias pessoas denunciam. Se você acha que foi engano, escreva para nós.</p>
 <h3>Eu sempre jogo contra pessoas?</h3>
@@ -367,7 +369,7 @@ ${when(!live.ads && !live.shop, '<li>Today the game has no ads and no purchases.
 <p>Escreva para ${mail('Apagar minha conta do Truco Royale')} com o assunto "Apagar minha conta do Truco Royale". Diga o nome que você usava no jogo e o último dia em que jogou. Podemos pedir mais algum detalhe, para não apagar a conta de outra pessoa. Respondemos em até 15 dias.</p>
 <h3>O que some e o que fica</h3>
 <p>Somem na hora seu nome, sua foto, seus amigos, seus placares, seu progresso e seu login${when(live.shop, ', além do registro das compras')}. Não dá para voltar atrás.</p>
-<p>Ficam por um tempo, sem seu nome: o número da conta apagada (90 dias) e as partidas com outras pessoas (cerca de 30 dias). As cópias de segurança duram 7 dias. Se sua foto do Google foi denunciada, um código daquela conta fica até 180 dias. As cartas que estão no celular continuam nele até você tirar o jogo. Se você jogar pela internet de novo, o jogo cria outra conta com elas.</p>
+<p>Ficam por um tempo, sem seu nome: o número da conta apagada (90 dias) e as partidas com outras pessoas (cerca de 30 dias). As cópias de segurança duram 7 dias. Se sua foto do Google foi denunciada, um código daquela conta fica até 180 dias depois da última denúncia. As denúncias que você fez ficam até 180 dias, sem ligação com você. As cartas que estão no celular continuam nele até você tirar o jogo. Se você jogar pela internet de novo, o jogo cria outra conta com elas.</p>
 <h3>Desligar a Apple ou o Google</h3>
 <p>Depois de apagar a conta, tire também o Truco Royale da lista deles:</p>
 <ul>
@@ -381,7 +383,7 @@ ${when(!live.ads && !live.shop, '<li>Today the game has no ads and no purchases.
       desc: 'Help for the game Truco Royale: contact, changing phones, name and photo, reports and how to delete your account.',
       h1: 'Truco Royale support',
       lead: 'Brazilian truco with power cards. Get in touch, find answers and delete your account here.',
-      related: `See also the <a href="${PRIVACY.en}">privacy policy</a>.`,
+      related: `Want to delete your account? <a href="#delete-account">See how</a>. See also the <a href="${PRIVACY.en}">privacy policy</a>.`,
       sections: [
         { id: 'the-game', h: 'The game', html: `
 <p>Truco Royale is a card game for iPhone, iPad and Android. You build a deck of 6 powers, play truco against the bot, against other people online or with a friend by code, and climb from bar to bar.</p>
@@ -400,11 +402,11 @@ ${when(!live.ads && !live.shop, '<li>Today the game has no ads and no purchases.
 <h3>I am changing phones. How do I take my account?</h3>
 <p>On the old phone, open Settings, find "Save your cap" and continue with Apple or Google. On the new one, do the same with the same account. If the game asks which one to keep, choose the one from Apple or Google. If one of the two is an Android phone, use Google.</p>
 <h3>I lost my phone and had not signed in with Apple or Google.</h3>
-<p>In that case the account cannot be brought back. It has no email or password, so we cannot tell it is yours.</p>
+<p>In that case the account cannot be brought back. Only Apple or Google can take it to another phone. To delete that account, see below.</p>
 <h3>How do I change my name or photo?</h3>
 <p>Tap your portrait on the home screen. "Change name" and "Change portrait" are there. To remove the Google photo, pick a portrait.</p>
 <h3>I saw an offensive name or photo.</h3>
-<p>In a match from the queue, tap pause and then "Block or report", or the flag that shows at the end. If it is a friend, open Friends, tap them and then "Options". If it is serious, write to the email above too.</p>
+<p>In a match from the queue, tap pause and then "Block or report", or the flag that shows at the end. If it is a friend, open Friends, tap them and then "Options". If they only played with you, tap them under "Played with you" on the same screen. If it is serious, write to the email above too.</p>
 <h3>My photo or name was removed.</h3>
 <p>That happens when several people report it. If you think it was a mistake, write to us.</p>
 <h3>Do I always play against people?</h3>
@@ -430,7 +432,7 @@ ${when(!live.ads && !live.shop, '<li>Today the game has no ads and no purchases.
 <p>Write to ${mail('Delete my Truco Royale account')} with the subject "Delete my Truco Royale account". Tell us the name you used in the game and the last day you played. We may ask for another detail, so we do not delete someone else's account. We answer within 15 days.</p>
 <h3>What goes and what stays</h3>
 <p>Your name, photo, friends, scores, progress and sign-in are removed right away${when(live.shop, ', along with the record of your purchases')}. This cannot be undone.</p>
-<p>These stay for a while, without your name: the number of the deleted account (90 days) and matches with other people (about 30 days). Backups last 7 days. If your Google photo was reported, a code of that account stays for up to 180 days. The cards on your phone stay there until you remove the game. If you play online again, the game creates a new account with them.</p>
+<p>These stay for a while, without your name: the number of the deleted account (90 days) and matches with other people (about 30 days). Backups last 7 days. If your Google photo was reported, a code of that account stays until 180 days after the last report. Reports you made stay for up to 180 days, no longer linked to you. The cards on your phone stay there until you remove the game. If you play online again, the game creates a new account with them.</p>
 <h3>Disconnect Apple or Google</h3>
 <p>After you delete the account, take Truco Royale off their list too:</p>
 <ul>
