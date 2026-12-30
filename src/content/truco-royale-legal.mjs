@@ -2,8 +2,12 @@
 // URLs are fixed: both stores and the Google sign-in screen link to them.
 // Every statement here was read in the code of the app and of the server
 // (app main 6f6532f, server 7f359fe, 30 December 2026; the notices in app main
-// 30e1369, server e72bd38 and the Firebase kits they lock). When the game starts
-// to keep or send something new, change the text and EFFECTIVE in the same step.
+// 30e1369, server e72bd38 and the Firebase kits they lock; ads and purchase in app
+// main 7422aa2). What AdMob collects comes from Google's own lists, the same ones
+// behind the store forms: developers.google.com/admob/ios/privacy/data-disclosure
+// and developers.google.com/admob/android/privacy/play-data-disclosure. When the
+// game starts to keep or send something new, change the text and EFFECTIVE in the
+// same step.
 // Section bodies are trusted HTML. Copy rules: no em or en dashes (the build
 // fails on them), short sentences, PT-BR written for players, not translated.
 
@@ -26,6 +30,7 @@ const LINKS = {
   hostinger: { en: 'https://www.hostinger.com/legal/privacy-policy', pt: 'https://www.hostinger.com/br/legal/politica-de-privacidade' },
   apple: { en: 'https://www.apple.com/legal/privacy/', pt: 'https://www.apple.com/legal/privacy/br/' },
   google: { en: 'https://policies.google.com/privacy', pt: 'https://policies.google.com/privacy?hl=pt-BR' },
+  googleAds: { en: 'https://policies.google.com/technologies/partner-sites?hl=en', pt: 'https://policies.google.com/technologies/partner-sites?hl=pt-BR' },
   googleApi: 'https://developers.google.com/terms/api-services-user-data-policy',
   googleLinked: 'https://myaccount.google.com/linkedapps',
   firebase: 'https://firebase.google.com/support/privacy',
@@ -39,7 +44,8 @@ export function trucoRoyaleLegal(cfg, live = LIVE) {
   const co = cfg.company;
   const mail = (subject) => `<a href="mailto:${cfg.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}">${cfg.email}</a>`;
   const when = (on, html) => (on ? html : '');
-  const money = live.ads || live.shop;
+  // "a, b and c", without the ones that are off.
+  const list = (items, and) => items.filter(Boolean).join(', ').replace(/, ([^,]*)$/, ` ${and} $1`);
 
   // Google asks for this sentence, in these terms, of every app that uses its sign-in.
   const limited = {
@@ -66,14 +72,15 @@ export function trucoRoyaleLegal(cfg, live = LIVE) {
 <li>Dá para jogar sem dar e-mail, telefone ou senha.</li>
 <li>Entrar com a Apple ou com o Google é opcional. Serve para sua conta voltar em outro celular.</li>
 <li>Sua foto do Google só aparece se você escolher. Quem joga com você vê, até quem você não conhece.</li>
-<li>Não vendemos seus dados e não usamos ferramenta de outra empresa para acompanhar o que você faz no jogo.</li>
+${live.ads ? `<li>Não vendemos seus dados.</li>
+<li>Os anúncios são do Google. Ele recebe dados do seu celular e vê o que você faz com o anúncio. Não mandamos junto seu nome nem suas partidas.</li>` : '<li>Não vendemos seus dados e não usamos ferramenta de outra empresa para acompanhar o que você faz no jogo.</li>'}
 ${when(live.notices, '<li>O jogo só manda aviso para o seu celular se você aceitar.</li>\n')}${when(!live.ads && !live.shop, '<li>Hoje o jogo não tem anúncios nem compras.</li>\n')}<li>Você apaga a conta dentro do jogo, em Ajustes.</li>
 </ul>` },
 
         { id: 'no-celular', h: 'O que fica só no seu celular', html: `
 <p>Som, ${when(!live.notices, 'idioma, ')}velocidade, a partida que você joga sem internet e os apelidos que você dá aos amigos ficam no celular. Não mandamos nada disso para o servidor.</p>
 <p>O jogo usa o sensor de movimento para inclinar as cartas na tela, e isso não sai do celular. Ele só lê o texto que você copiou quando você toca em "Colar", na tela de código. Só o código da sala vai para o servidor.</p>
-<p>Se o backup do seu celular estiver ligado, a Apple ou o Google podem guardar uma cópia do seu progresso, do seu nome no jogo${live.notices ? ', dos apelidos e dos dados dos avisos' : ' e dos apelidos'}, junto com o resto do aparelho. A chave da sua conta do jogo não vai nessa cópia.</p>` },
+<p>Se o backup do seu celular estiver ligado, a Apple ou o Google podem guardar uma cópia ${list(['do seu progresso', 'do seu nome no jogo', 'dos apelidos', live.notices && 'dos dados dos avisos', live.shop && 'do registro das compras'], 'e')}, junto com o resto do aparelho. A chave da sua conta do jogo não vai nessa cópia.</p>` },
 
         { id: 'conta', h: 'A conta do jogo', html: `
 <p>Na primeira vez que você procura uma partida com internet, abre a tela de código, cria uma sala ou entra com a Apple ou o Google, o jogo cria uma conta para você. Ela não tem e-mail, telefone nem senha. No servidor ficam:</p>
@@ -116,13 +123,13 @@ ${when(live.notices, '<li>O jogo só manda aviso para o seu celular se você ace
 </ul>` },
 
         { id: 'quem-recebe', h: 'Quem mais recebe dados', html: `
-<p>Não vendemos nem alugamos seus dados. Eles passam por estas empresas, só para o jogo funcionar${when(live.notices, ' e para entregar os avisos')}:</p>
+<p>Não vendemos nem alugamos seus dados. Eles passam por estas empresas${live.ads ? ' ' : ', só '}${list(['para o jogo funcionar', live.notices && 'para entregar os avisos', live.shop && 'para cuidar das compras', live.ads && 'para mostrar anúncios'], 'e')}:</p>
 <ul>
 <li><strong>Hostinger:</strong> aluga para nós o servidor do jogo, que fica no Brasil. ${ext(LINKS.hostinger.pt, 'Política da Hostinger')}.</li>
-<li><strong>Apple e Google:</strong> confirmam que é você, se você escolher entrar com elas. ${ext(LINKS.apple.pt, 'Política da Apple')} e ${ext(LINKS.google.pt, 'política do Google')}.${when(live.notices, ' O Google entrega os avisos no celular, e no iPhone e no iPad a Apple entrega junto.')}${when(live.ads, ' O Google também mostra os anúncios.')}${when(live.shop, ' A loja do seu celular também cuida das compras.')}</li>
+<li><strong>Apple e Google:</strong> confirmam que é você, se você escolher entrar com elas. ${ext(LINKS.apple.pt, 'Política da Apple')} e ${ext(LINKS.google.pt, 'política do Google')}.${when(live.notices, ' O Google entrega os avisos no celular, e no iPhone e no iPad a Apple entrega junto.')}${when(live.ads, ' O Google também mostra os anúncios e recebe dados do seu celular para isso: veja em <a href="#anuncios">Anúncios</a>.')}${when(live.shop, ' A loja do seu celular também cuida das compras.')}</li>
 </ul>
 <p>Também podemos entregar dados se a lei ou um juiz mandar.</p>
-<p>O jogo não tem ferramenta de análise de uso${live.notices ? ' nem de relatório de erros' : ', de relatório de erros nem aviso no celular'}. Contamos só números gerais, como o total de partidas do dia, sem ligar a ninguém.</p>
+<p>${live.ads ? 'Fora o que o Google mede com os anúncios, o' : 'O'} jogo não tem ferramenta de análise de uso${live.notices ? ' nem de relatório de erros' : ', de relatório de erros nem aviso no celular'}. Contamos só números gerais, como o total de partidas do dia, sem ligar a ninguém.</p>
 <p>Seu endereço de internet (IP) chega ao servidor, como em qualquer site. Usamos na hora, para barrar abuso, e não gravamos no banco de dados. Ele pode aparecer em registros técnicos de erro, que têm tamanho limitado e são trocados pelos mais novos.</p>` },
 
         ...(live.notices ? [{ id: 'avisos', h: 'Avisos no celular', html: `
@@ -142,11 +149,19 @@ ${when(live.notices, '<li>O jogo só manda aviso para o seu celular se você ace
 <p>Se você desligar todos os avisos, ou tirar a permissão no celular, o endereço de entrega sai do nosso servidor quando o jogo se conectar de novo. O Google pode guardar esse código por mais tempo, pelas ${ext(LINKS.firebase, 'regras do Firebase')}.</p>` }] : []),
 
         ...(live.ads ? [{ id: 'anuncios', h: 'Anúncios', html: `
-<p>O jogo mostra anúncios do Google AdMob: um de tela cheia no fim das partidas, menos da primeira, e um vídeo opcional que dá uma tampinha. Guardamos quantos vídeos você viu no dia. Pedimos só anúncios que não usam seus interesses, para todo mundo.</p>
-<p>Para mostrar o anúncio, contar quantas vezes ele aparece e evitar fraude, o Google recebe dados do aparelho, como o endereço IP, o modelo e a interação com o anúncio. O jogo não usa o identificador de publicidade do seu celular e não pede para rastrear você em outros apps.</p>` }] : []),
+<p>O jogo mostra anúncios do Google AdMob: um de tela cheia no fim das partidas, menos da primeira, e um vídeo opcional que dá uma tampinha.${when(live.shop, ' Quem comprou para tirar os anúncios não vê nenhum.')} Guardamos quantos vídeos você viu no dia. Pedimos só anúncios que não usam seus interesses, para todo mundo.</p>
+<p>Para mostrar os anúncios, medir como eles funcionam e evitar fraude, o Google recebe do seu celular:</p>
+<ul>
+<li>o endereço IP, que mostra mais ou menos onde você está;</li>
+<li>o modelo e códigos que identificam o aparelho;</li>
+<li>os anúncios que você viu, o que você fez com eles e dados de uso, como a abertura do jogo;</li>
+<li>falhas e desempenho do jogo, como o tempo que ele leva para abrir.</li>
+</ul>
+<p>O Google pode dividir parte disso com outras empresas de anúncio. Veja ${ext(LINKS.googleAds.pt, 'como o Google usa esses dados')}.</p>
+<p>O jogo não usa o identificador de publicidade do seu celular, não pede sua localização e não pede para rastrear você em outros apps. Seu nome no jogo e suas partidas não vão no pedido de anúncio.</p>` }] : []),
 
         ...(live.shop ? [{ id: 'compras', h: 'Compras', html: `
-<p>Quem cobra é a App Store ou o Google Play. Não vemos seu nome, seu cartão nem seu endereço. Guardamos o produto, a data e o número da compra na loja, para confirmar que ela é sua e devolver em outro celular.</p>` }] : []),
+<p>Quem cobra é a App Store ou o Google Play. Não vemos seu nome, seu cartão nem seu endereço. Guardamos o produto, a data e o número da compra na loja, para confirmar que ela é sua e mostrar aos outros jogadores o visual que você comprou. Em outro celular, quem traz a compra de volta é a loja, pela sua conta da Apple ou do Google.</p>` }] : []),
 
         { id: 'prazos', h: 'Por quanto tempo guardamos', html: `
 <ul>
@@ -159,6 +174,8 @@ ${when(live.notices, '<li>O jogo só manda aviso para o seu celular se você ace
 ${when(live.notices, `<li><strong>Endereço de entrega dos avisos, com idioma, fuso e escolhas:</strong> até o jogo se conectar com todos os avisos desligados, você apagar a conta ou passar 90 dias sem abrir o jogo. Se o Google disser que o endereço não vale mais, ele sai antes.</li>
 <li><strong>Registro dos avisos mandados:</strong> 2 dias.</li>
 <li><strong>Amigo silenciado:</strong> até você desfazer ou uma das contas ser apagada.</li>
+`)}${when(live.shop, `<li><strong>Registro das compras:</strong> até você apagar a conta. Se a loja devolver seu dinheiro, o registro sai quando o jogo ficar sabendo.</li>
+`)}${when(live.ads, `<li><strong>O que o Google recebe com os anúncios:</strong> pelo tempo que diz a política do Google.</li>
 `)}<li><strong>Cópias de segurança:</strong> 7 dias.</li>
 </ul>
 <p>Se, ao entrar com a Apple ou o Google, o jogo perguntou com qual conta você queria ficar, a outra continua no servidor. Escreva para nós se quiser apagar essa também.</p>` },
@@ -171,7 +188,7 @@ ${when(live.notices, `<li><strong>Endereço de entrega dos avisos, com idioma, f
 <li>as partidas com outras pessoas, sem seu nome, por cerca de 30 dias;</li>
 <li>as cópias de segurança, por 7 dias;</li>
 <li>o código da conta do Google que teve foto denunciada, até 180 dias depois da última denúncia;</li>
-${when(live.notices, `<li>no Google, o código de entrega dos avisos, pelo tempo que dizem as ${ext(LINKS.firebase, 'regras do Firebase')};</li>\n`)}<li>as denúncias que você fez, sem ligação com você, por até 180 dias.</li>
+${when(live.notices, `<li>no Google, o código de entrega dos avisos, pelo tempo que dizem as ${ext(LINKS.firebase, 'regras do Firebase')};</li>\n`)}${when(live.ads, '<li>no Google, o que ele recebeu com os anúncios, pelo tempo que diz a política dele;</li>\n')}<li>as denúncias que você fez, sem ligação com você, por até 180 dias.</li>
 </ul>
 <p>As cartas e os pontos que estão no celular continuam nele até você tirar o jogo. Se você jogar pela internet de novo, o jogo cria outra conta com eles.</p>` },
 
@@ -182,9 +199,9 @@ ${when(live.notices, `<li>no Google, o código de entrega dos avisos, pelo tempo
 
         { id: 'bases', h: 'Por que a lei permite', html: `
 <ul>
-<li><strong>Para entregar o jogo que você pediu:</strong> conta, progresso, partidas, amigos${when(live.notices, ' (com o "Avisar que entrei")')} e login${when(live.shop, ', e compras')}.</li>
+<li><strong>Para entregar o jogo que você pediu:</strong> ${list(['conta', 'progresso', 'partidas', `amigos${when(live.notices, ' (com o "Avisar que entrei")')}`, 'login', live.shop && 'compras'], 'e')}.</li>
 <li><strong>Porque você escolheu:</strong> a foto do Google${when(live.notices, ' e os avisos no seu celular')}. Você volta atrás quando trocar o retrato${when(live.notices, ' ou desligar os avisos')}.</li>
-<li><strong>Por interesse legítimo, para manter o jogo seguro e justo:</strong> denúncias, bloqueios, limite contra abuso, registros de erro e cópias de segurança${when(live.ads, ', e anúncios que não usam seus interesses')}.</li>
+<li><strong>Por interesse legítimo, para manter o jogo seguro e justo:</strong> denúncias, bloqueios, limite contra abuso, registros de erro e cópias de segurança.</li>${when(live.ads, '\n<li><strong>Por interesse legítimo, para bancar o jogo:</strong> anúncios que não usam seus interesses.</li>')}
 </ul>` },
 
         { id: 'seguranca', h: 'Segurança', html: `
@@ -195,7 +212,7 @@ ${when(live.notices, `<li>no Google, o código de entrega dos avisos, pelo tempo
 <p>Se você é responsável por uma criança ou um adolescente que joga, veja com ele o nome e o retrato escolhidos: outras pessoas veem os dois. Para tirar uma foto, trocar um nome ou apagar a conta, escreva para ${mail('Conta de menor de idade no Truco Royale')}.</p>` },
 
         { id: 'fora-do-brasil', h: 'Dados fora do Brasil', html: `
-<p>O servidor do jogo fica no Brasil. A Apple e o Google podem tratar dados em outros países quando você entra com elas${when(live.notices, money ? ', quando entregam avisos' : ' ou quando entregam avisos')}${when(money, ', ou quando mostram anúncios e cobram compras')}, seguindo as políticas delas. Se você joga de outro país, seus dados vêm para o Brasil.</p>` },
+<p>O servidor do jogo fica no Brasil. A Apple e o Google podem tratar dados em outros países ${list(['quando você entra com elas', live.notices && 'quando entregam avisos', live.shop && 'quando cobram compras', live.ads && 'quando o Google mostra anúncios'], 'ou')}, seguindo as políticas delas. Se você joga de outro país, seus dados vêm para o Brasil.</p>` },
 
         { id: 'mudancas', h: 'Mudanças nesta página', html: `
 <p>Se algo mudar no jogo, mudamos esta página e a data no topo. Se a mudança for grande, avisamos no topo desta página antes de ela valer.</p>` },
@@ -217,14 +234,15 @@ ${when(live.notices, `<li>no Google, o código de entrega dos avisos, pelo tempo
 <li>You can play without giving an email, a phone number or a password.</li>
 <li>Signing in with Apple or Google is optional. It brings your account back on another phone.</li>
 <li>Your Google photo shows only if you choose it. Everyone who plays with you sees it, strangers included.</li>
-<li>We do not sell your data, and we do not use other companies' tools to track what you do in the game.</li>
+${live.ads ? `<li>We do not sell your data.</li>
+<li>The ads come from Google. It receives data from your phone and sees what you do with the ad. We do not send your name or your matches along with it.</li>` : "<li>We do not sell your data, and we do not use other companies' tools to track what you do in the game.</li>"}
 ${when(live.notices, '<li>The game sends notifications to your phone only if you say yes.</li>\n')}${when(!live.ads && !live.shop, '<li>Today the game has no ads and no purchases.</li>\n')}<li>You can delete your account inside the game, in Settings.</li>
 </ul>` },
 
         { id: 'on-your-phone', h: 'What stays only on your phone', html: `
 <p>Sound, ${when(!live.notices, 'language, ')}speed, a match you play offline and the nicknames you give your friends stay on your phone. We do not send any of this to the server.</p>
 <p>The game uses the motion sensor to tilt the cards on the screen, and that data does not leave your phone. It reads the text you copied only when you tap "Paste" on the code screen. Only the room code goes to the server.</p>
-<p>If your phone's backup is on, Apple or Google may keep a copy of your progress, your name in the game${live.notices ? ', the nicknames and your notification data' : ' and the nicknames'}, with the rest of the device. The key to your game account is not part of that copy.</p>` },
+<p>If your phone's backup is on, Apple or Google may keep a copy of ${list(['your progress', 'your name in the game', 'the nicknames', live.notices && 'your notification data', live.shop && 'the record of your purchases'], 'and')}, with the rest of the device. The key to your game account is not part of that copy.</p>` },
 
         { id: 'account', h: 'Your game account', html: `
 <p>The first time you look for a match online, open the code screen, create a room or sign in with Apple or Google, the game creates an account for you. It has no email, phone number or password. The server keeps:</p>
@@ -267,13 +285,13 @@ ${when(live.notices, '<li>The game sends notifications to your phone only if you
 </ul>` },
 
         { id: 'who-receives', h: 'Who else receives data', html: `
-<p>We do not sell or rent your data. It goes through these companies, only to make the game work${when(live.notices, ' and to deliver notifications')}:</p>
+<p>We do not sell or rent your data. It goes through these companies${live.ads ? ' ' : ', only '}${list(['to make the game work', live.notices && 'to deliver notifications', live.shop && 'to handle purchases', live.ads && 'to show ads'], 'and')}:</p>
 <ul>
 <li><strong>Hostinger:</strong> rents us the game server, which is in Brazil. ${ext(LINKS.hostinger.en, 'Hostinger policy')}.</li>
-<li><strong>Apple and Google:</strong> confirm it is you, if you choose to sign in with them. ${ext(LINKS.apple.en, 'Apple policy')} and ${ext(LINKS.google.en, 'Google policy')}.${when(live.notices, ' Google delivers the notifications to your phone, together with Apple on iPhone and iPad.')}${when(live.ads, ' Google also shows the ads.')}${when(live.shop, " Your phone's store also handles purchases.")}</li>
+<li><strong>Apple and Google:</strong> confirm it is you, if you choose to sign in with them. ${ext(LINKS.apple.en, 'Apple policy')} and ${ext(LINKS.google.en, 'Google policy')}.${when(live.notices, ' Google delivers the notifications to your phone, together with Apple on iPhone and iPad.')}${when(live.ads, ' Google also shows the ads and receives data from your phone for that: see <a href="#ads">Ads</a>.')}${when(live.shop, " Your phone's store also handles purchases.")}</li>
 </ul>
 <p>We may also hand over data if the law or a court requires it.</p>
-<p>The game has no usage analytics${live.notices ? ' and no crash reporting tool' : ', no crash reporting tool and no push notifications'}. We only count general numbers, such as the total of matches in a day, linked to no one.</p>
+<p>${live.ads ? 'Apart from what Google measures with the ads, the' : 'The'} game has no usage analytics${live.notices ? ' and no crash reporting tool' : ', no crash reporting tool and no push notifications'}. We only count general numbers, such as the total of matches in a day, linked to no one.</p>
 <p>Your internet address (IP) reaches the server, as with any website. We use it in the moment to stop abuse and do not write it to the database. It may appear in technical error logs, which have a size limit and are replaced by newer ones.</p>` },
 
         ...(live.notices ? [{ id: 'notifications', h: 'Phone notifications', html: `
@@ -293,11 +311,19 @@ ${when(live.notices, '<li>The game sends notifications to your phone only if you
 <p>If you turn all notifications off, or take the permission away on your phone, the delivery address leaves our server when the game connects again. Google may keep that code for longer, under the ${ext(LINKS.firebase, 'Firebase rules')}.</p>` }] : []),
 
         ...(live.ads ? [{ id: 'ads', h: 'Ads', html: `
-<p>The game shows ads from Google AdMob: a full screen ad at the end of matches, except the first, and an optional video that gives you a cap. We keep how many videos you watched that day. We ask only for ads that do not use your interests, for everyone.</p>
-<p>To show an ad, count how often it appears and prevent fraud, Google receives device data such as the IP address, the model and how you interact with the ad. The game does not use your phone's advertising identifier and does not ask to track you across other apps.</p>` }] : []),
+<p>The game shows ads from Google AdMob: a full screen ad at the end of matches, except the first, and an optional video that gives you a cap.${when(live.shop, ' If you paid to remove the ads, you see none.')} We keep how many videos you watched that day. We ask only for ads that do not use your interests, for everyone.</p>
+<p>To show the ads, measure how they do and prevent fraud, Google receives from your phone:</p>
+<ul>
+<li>the IP address, which shows roughly where you are;</li>
+<li>the model and codes that identify the device;</li>
+<li>the ads you saw, what you did with them and usage data, such as opening the game;</li>
+<li>crashes and performance of the game, such as how long it takes to open.</li>
+</ul>
+<p>Google may share part of this with other ad companies. See ${ext(LINKS.googleAds.en, 'how Google uses this data')}.</p>
+<p>The game does not use your phone's advertising identifier, does not ask for your location and does not ask to track you across other apps. Your name in the game and your matches are not part of the ad request.</p>` }] : []),
 
         ...(live.shop ? [{ id: 'purchases', h: 'Purchases', html: `
-<p>The App Store or Google Play charges you. We do not see your name, card or address. We keep the product, the date and the store's purchase number, to confirm the purchase is yours and restore it on another phone.</p>` }] : []),
+<p>The App Store or Google Play charges you. We do not see your name, card or address. We keep the product, the date and the store's purchase number, to confirm the purchase is yours and show other players the look you bought. On another phone, the store brings the purchase back, through your Apple or Google account.</p>` }] : []),
 
         { id: 'how-long', h: 'How long we keep it', html: `
 <ul>
@@ -310,6 +336,8 @@ ${when(live.notices, '<li>The game sends notifications to your phone only if you
 ${when(live.notices, `<li><strong>Delivery address for notifications, with language, time zone and choices:</strong> until the game connects with all notifications off, you delete the account or 90 days go by without opening the game. If Google says the address is no longer valid, it goes sooner.</li>
 <li><strong>Record of notifications sent:</strong> 2 days.</li>
 <li><strong>Muted friends:</strong> until you undo it or one of the accounts is deleted.</li>
+`)}${when(live.shop, `<li><strong>Record of your purchases:</strong> until you delete the account. If the store gives your money back, the record goes when the game finds out.</li>
+`)}${when(live.ads, `<li><strong>What Google receives with the ads:</strong> for as long as Google's policy says.</li>
 `)}<li><strong>Backups:</strong> 7 days.</li>
 </ul>
 <p>If, when you signed in with Apple or Google, the game asked which account you wanted to keep, the other one stays on the server. Write to us if you want that one deleted too.</p>` },
@@ -322,7 +350,7 @@ ${when(live.notices, `<li><strong>Delivery address for notifications, with langu
 <li>matches with other people, without your name, for about 30 days;</li>
 <li>backups, for 7 days;</li>
 <li>the code of a Google account whose photo was reported, until 180 days after the last report;</li>
-${when(live.notices, `<li>at Google, the delivery code for notifications, for as long as the ${ext(LINKS.firebase, 'Firebase rules')} say;</li>\n`)}<li>reports you made, no longer linked to you, for up to 180 days.</li>
+${when(live.notices, `<li>at Google, the delivery code for notifications, for as long as the ${ext(LINKS.firebase, 'Firebase rules')} say;</li>\n`)}${when(live.ads, '<li>at Google, what it received with the ads, for as long as its policy says;</li>\n')}<li>reports you made, no longer linked to you, for up to 180 days.</li>
 </ul>
 <p>The cards and points on your phone stay there until you remove the game. If you play online again, the game creates a new account with them.</p>` },
 
@@ -333,9 +361,9 @@ ${when(live.notices, `<li>at Google, the delivery code for notifications, for as
 
         { id: 'legal-bases', h: 'Why the law allows it', html: `
 <ul>
-<li><strong>To deliver the game you asked for:</strong> account, progress, matches, friends${when(live.notices, ' (with "Say that I am here")')} and sign-in${when(live.shop, ', and purchases')}.</li>
+<li><strong>To deliver the game you asked for:</strong> ${list(['account', 'progress', 'matches', `friends${when(live.notices, ' (with "Say that I am here")')}`, 'sign-in', live.shop && 'purchases'], 'and')}.</li>
 <li><strong>Because you chose it:</strong> the Google photo${when(live.notices, ' and the notifications on your phone')}. You withdraw that choice when you change the portrait${when(live.notices, ' or turn the notifications off')}.</li>
-<li><strong>Legitimate interest, to keep the game safe and fair:</strong> reports, blocks, limits against abuse, error logs and backups${when(live.ads, ', and ads that do not use your interests')}.</li>
+<li><strong>Legitimate interest, to keep the game safe and fair:</strong> reports, blocks, limits against abuse, error logs and backups.</li>${when(live.ads, '\n<li><strong>Legitimate interest, to pay for the game:</strong> ads that do not use your interests.</li>')}
 </ul>` },
 
         { id: 'security', h: 'Security', html: `
@@ -346,7 +374,7 @@ ${when(live.notices, `<li>at Google, the delivery code for notifications, for as
 <p>If you are responsible for a child or teenager who plays, check the name and portrait they chose with them: other people see both. To take down a photo, change a name or delete the account, write to ${mail('Account of a minor in Truco Royale')}.</p>` },
 
         { id: 'outside-brazil', h: 'Data outside Brazil', html: `
-<p>The game server is in Brazil. Apple and Google may process data in other countries when you sign in with them${when(live.notices, money ? ', when they deliver notifications' : ' or when they deliver notifications')}${when(money, ', or when they show ads and charge purchases')}, under their own policies. If you play from another country, your data comes to Brazil.</p>` },
+<p>The game server is in Brazil. Apple and Google may process data in other countries ${list(['when you sign in with them', live.notices && 'when they deliver notifications', live.shop && 'when they charge for purchases', live.ads && 'when Google shows ads'], 'or')}, under their own policies. If you play from another country, your data comes to Brazil.</p>` },
 
         { id: 'changes', h: 'Changes to this page', html: `
 <p>If something changes in the game, we change this page and the date at the top. If the change is a big one, we say so at the top of this page before it takes effect.</p>` },
@@ -411,7 +439,7 @@ ${when(live.notices, `<li>at Google, the delivery code for notifications, for as
 <p>Escreva para ${mail('Apagar minha conta do Truco Royale')} com o assunto "Apagar minha conta do Truco Royale". Diga o nome que você usava no jogo e o último dia em que jogou. Podemos pedir mais algum detalhe, para não apagar a conta de outra pessoa. Respondemos em até 15 dias.</p>
 <h3>O que some e o que fica</h3>
 <p>Somem na hora seu nome, sua foto, seus amigos, seus placares, seu progresso${live.notices ? ', seu login e o endereço de entrega dos avisos' : ' e seu login'}${when(live.shop, ', além do registro das compras')}. Não dá para voltar atrás.</p>
-<p>Ficam por um tempo, sem seu nome: o número da conta apagada (90 dias) e as partidas com outras pessoas (cerca de 30 dias). As cópias de segurança duram 7 dias. Se sua foto do Google foi denunciada, um código daquela conta fica até 180 dias depois da última denúncia. As denúncias que você fez ficam até 180 dias, sem ligação com você. ${when(live.notices, 'O Google pode guardar o código de entrega dos avisos por mais tempo. ')}As cartas que estão no celular continuam nele até você tirar o jogo. Se você jogar pela internet de novo, o jogo cria outra conta com elas.</p>
+<p>Ficam por um tempo, sem seu nome: o número da conta apagada (90 dias) e as partidas com outras pessoas (cerca de 30 dias). As cópias de segurança duram 7 dias. Se sua foto do Google foi denunciada, um código daquela conta fica até 180 dias depois da última denúncia. As denúncias que você fez ficam até 180 dias, sem ligação com você. ${when(live.notices, 'O Google pode guardar o código de entrega dos avisos por mais tempo. ')}${when(live.ads, 'O que o Google recebeu com os anúncios fica com ele pelo tempo que diz a política dele. ')}As cartas que estão no celular continuam nele até você tirar o jogo. Se você jogar pela internet de novo, o jogo cria outra conta com elas.</p>
 <h3>Desligar a Apple ou o Google</h3>
 <p>Depois de apagar a conta, tire também o Truco Royale da lista deles:</p>
 <ul>
@@ -474,7 +502,7 @@ ${when(live.notices, `<li>at Google, the delivery code for notifications, for as
 <p>Write to ${mail('Delete my Truco Royale account')} with the subject "Delete my Truco Royale account". Tell us the name you used in the game and the last day you played. We may ask for another detail, so we do not delete someone else's account. We answer within 15 days.</p>
 <h3>What goes and what stays</h3>
 <p>Your name, photo, friends, scores, progress${live.notices ? ', sign-in and delivery address for notifications' : ' and sign-in'} are removed right away${when(live.shop, ', along with the record of your purchases')}. This cannot be undone.</p>
-<p>These stay for a while, without your name: the number of the deleted account (90 days) and matches with other people (about 30 days). Backups last 7 days. If your Google photo was reported, a code of that account stays until 180 days after the last report. Reports you made stay for up to 180 days, no longer linked to you. ${when(live.notices, 'Google may keep the delivery code for notifications for longer. ')}The cards on your phone stay there until you remove the game. If you play online again, the game creates a new account with them.</p>
+<p>These stay for a while, without your name: the number of the deleted account (90 days) and matches with other people (about 30 days). Backups last 7 days. If your Google photo was reported, a code of that account stays until 180 days after the last report. Reports you made stay for up to 180 days, no longer linked to you. ${when(live.notices, 'Google may keep the delivery code for notifications for longer. ')}${when(live.ads, 'What Google received with the ads stays with it for as long as its policy says. ')}The cards on your phone stay there until you remove the game. If you play online again, the game creates a new account with them.</p>
 <h3>Disconnect Apple or Google</h3>
 <p>After you delete the account, take Truco Royale off their list too:</p>
 <ul>
