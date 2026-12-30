@@ -17,6 +17,8 @@ import { myroAppsPage, MYRO_PATHS } from '../src/pages/myro-apps.mjs';
 import { medrunnerLegalPage } from '../src/pages/legal-medrunner.mjs';
 import { medrunnerLegal } from '../src/content/medrunner-legal.mjs';
 import { golfHaikuLegal } from '../src/content/golf-haiku-legal.mjs';
+import { trucoLegalPage } from '../src/pages/legal-truco.mjs';
+import { trucoRoyaleLegal } from '../src/content/truco-royale-legal.mjs';
 import { PROJECTS } from '../src/content/projects.mjs';
 import { APPS } from '../src/content/apps.mjs';
 
@@ -84,6 +86,11 @@ for (const doc of Object.values(golfHaikuLegal(cfg))) {
 for (const lang of ['en', 'pt']) write(MYRO_PATHS[lang], myroAppsPage({ ...ctx, lang }), { alternates: MYRO_PATHS });
 // MedRunner privacy policy and terms (PT only, fixed URLs linked by the Play listing and the app).
 for (const doc of Object.values(medrunnerLegal)) write(doc.path, medrunnerLegalPage({ ...ctx, doc }));
+// Truco Royale privacy policy and support. Fixed URLs: both stores and the
+// Google sign-in screen link to them.
+for (const doc of Object.values(trucoRoyaleLegal(cfg))) {
+  for (const lang of ['en', 'pt']) write(doc.paths[lang], trucoLegalPage({ ...ctx, lang, doc }), { alternates: doc.paths });
+}
 // Impressum of the Fahndungsamt YouTube channel: linked from the channel only,
 // so it stays out of the sitemap (the page itself is noindex).
 write(IMPRESSUM_CANAL_PATH, impressumCanalPage(ctx), { sitemap: false });
